@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #f7f6f2;
+  --surface-low: #ffffff;
+  --surface-container: #ffffff;
+  --surface-high: #efede7;
+  --surface-highest: #e4e1d8;
+  --surface-lowest: #f1efe9;
+  --on-surface: #141416;
+  --on-surface-variant: #5b5954;
+  --secondary: #4c4a46;
+  --primary: #b87300;
+  --primary-container: #f5a623;
+  --on-primary: #1a1200;
+  --tertiary: #006b94;
+  --error: #c62828;
+  --outline: rgba(20, 20, 22, 0.1);
+}
+
+.dark {
+  --surface: #0e0e0f;
+  --surface-low: #171617;
+  --surface-container: #1c1b1d;
+  --surface-high: #262527;
+  --surface-highest: #323133;
+  --surface-lowest: #09090a;
+  --on-surface: #ece9e6;
+  --on-surface-variant: #b8ad9f;
+  --secondary: #c7c5cd;
+  --primary: #ffc880;
+  --primary-container: #f5a623;
+  --on-primary: #291800;
+  --tertiary: #7cd0ff;
+  --error: #ffb4ab;
+  --outline: rgba(255, 255, 255, 0.08);
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-tertiary: var(--tertiary);
+  --color-error: var(--error);
+  --color-outline: var(--outline);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
